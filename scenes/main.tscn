@@ -1,6 +1,63 @@
 [gd_scene format=3 uid="uid://cak87vit0i6qr"]
 
 [ext_resource type="Script" uid="uid://bq6jb5fbhplcg" path="res://scenes/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://blx7a0120gkr8" path="res://art/bg_clouds.PNG" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://buc1o70somnwe" path="res://art/bg_buildingsback.PNG" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://4uh04nbqhkww" path="res://art/bg_bridge.PNG" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dbch611bsggmm" path="res://art/bg_buildingsfront.PNG" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://c71s6cfmixhoe" path="res://art/fg_bridge.PNG" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://d0tnwu6sa4v6j" path="res://art/fg_clouds.PNG" id="6_tefeu"]
 
 [node name="Node" type="Node" unique_id=258793156]
 script = ExtResource("1_o5qli")
+
+[node name="bg_cloud" type="Parallax2D" parent="." unique_id=1779953014]
+scroll_scale = Vector2(0, 0)
+
+[node name="bg_cloud" type="Sprite2D" parent="bg_cloud" unique_id=1361435385]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_0wfyh")
+centered = false
+
+[node name="bg_buildingsback" type="Parallax2D" parent="." unique_id=1245442287]
+scroll_scale = Vector2(0.02, 0.02)
+
+[node name="Sprite2D" type="Sprite2D" parent="bg_buildingsback" unique_id=213076233]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_sugp2")
+centered = false
+
+[node name="bg_buildingsfront" type="Parallax2D" parent="." unique_id=1584306240]
+scroll_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="bg_buildingsfront" unique_id=1864242250]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_o6xl0")
+centered = false
+
+[node name="bg_bridge" type="Parallax2D" parent="." unique_id=1804481219]
+
+[node name="Sprite2D" type="Sprite2D" parent="bg_bridge" unique_id=365750244]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_jyhfs")
+centered = false
+
+[node name="bridge" type="Parallax2D" parent="." unique_id=1111361598]
+z_index = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="bridge" unique_id=2093323385]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_tbgi4")
+centered = false
+
+[node name="front_cloud" type="Parallax2D" parent="." unique_id=431428431]
+z_index = 1000
+scroll_offset = Vector2(3, 0)
+repeat_size = Vector2(800, 0)
+autoscroll = Vector2(20, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="front_cloud" unique_id=1096913134]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_tefeu")
+centered = false

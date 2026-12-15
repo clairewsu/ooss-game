@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d25o1syyl2f55"]
 
-[ext_resource type="Script" uid="uid://oi4n1lujibfd" path="res://bob.gd" id="1_b5fkr"]
+[ext_resource type="Script" uid="uid://oi4n1lujibfd" path="res://scripts/bob.gd" id="1_b5fkr"]
 [ext_resource type="Texture2D" uid="uid://cmb0xm4gpj1gc" path="res://art/overworld sprites/bob/bob_body.PNG" id="1_f51ti"]
 [ext_resource type="Texture2D" uid="uid://ca41hqsqvbelg" path="res://art/overworld sprites/bob/bob_frontleg.PNG" id="2_b5fkr"]
 [ext_resource type="Texture2D" uid="uid://foocd1ajoxn1" path="res://art/overworld sprites/bob/bob_backleg.PNG" id="3_0cnkt"]
@@ -354,7 +354,7 @@ offset = Vector2(-50, -60)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="body" unique_id=1177439382]
 sprite_frames = SubResource("SpriteFrames_u7kh7")
-frame_progress = 0.7748112
+frame_progress = 0.48815796
 
 [node name="tail" type="Sprite2D" parent="body" unique_id=1764126956]
 show_behind_parent = true
