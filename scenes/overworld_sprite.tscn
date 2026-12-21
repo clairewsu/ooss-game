@@ -380,7 +380,13 @@ states/run/node = SubResource("AnimationNodeAnimation_pftui")
 states/run/position = Vector2(517.5, 51)
 transitions = ["idle", "run", SubResource("AnimationNodeStateMachineTransition_t8lag"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_jko1g")]
 
-[node name="OverworldSprite" type="Node2D" unique_id=588339750]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xbfcx"]
+radius = 27.0
+height = 260.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbfcx"]
+
+[node name="OverworldSprite" type="Area2D" unique_id=1632135686]
 script = ExtResource("1_xbfcx")
 
 [node name="body" type="Sprite2D" parent="." unique_id=483625248]
@@ -454,7 +460,19 @@ tree_root = SubResource("AnimationNodeStateMachine_xbfcx")
 [node name="back part" type="Sprite2D" parent="." unique_id=1921079524]
 z_index = -6
 position = Vector2(-4, 45)
+scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("14_pftui")
 offset = Vector2(0, -50)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1096562101]
+limit_left = -100
+limit_right = 2250
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345368271]
+position = Vector2(-9, 95)
+shape = SubResource("CapsuleShape2D_xbfcx")
+
+[node name="interactionarea" type="Area2D" parent="." unique_id=1529626754]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactionarea" unique_id=1895080428]
+shape = SubResource("RectangleShape2D_xbfcx")

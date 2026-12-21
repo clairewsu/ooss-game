@@ -1,4 +1,4 @@
-extends Node2D
+extends Area2D
 var speed=500
 var velocity=0
 var xscale

@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://d25o1syyl2f55"]
 
-[ext_resource type="Script" uid="uid://oi4n1lujibfd" path="res://scripts/bob.gd" id="1_b5fkr"]
-[ext_resource type="Texture2D" uid="uid://cmb0xm4gpj1gc" path="res://art/overworld sprites/bob/bob_body.PNG" id="1_f51ti"]
-[ext_resource type="Texture2D" uid="uid://ca41hqsqvbelg" path="res://art/overworld sprites/bob/bob_frontleg.PNG" id="2_b5fkr"]
-[ext_resource type="Texture2D" uid="uid://foocd1ajoxn1" path="res://art/overworld sprites/bob/bob_backleg.PNG" id="3_0cnkt"]
-[ext_resource type="Texture2D" uid="uid://dufl1v4da8n08" path="res://art/overworld sprites/bob/bob_booster.PNG" id="4_oukea"]
-[ext_resource type="Texture2D" uid="uid://cflho4hbe05sp" path="res://art/overworld sprites/bob/bob_spark1.PNG" id="5_i6n4r"]
-[ext_resource type="Texture2D" uid="uid://s45mibupmiji" path="res://art/overworld sprites/bob/bob_spark2.PNG" id="6_muvn3"]
-[ext_resource type="Texture2D" uid="uid://b3uu21f1k3c5" path="res://art/overworld sprites/bob/bob_tail1.PNG" id="7_8m5sf"]
-[ext_resource type="Texture2D" uid="uid://dp7b1y1h5rnf6" path="res://art/overworld sprites/bob/bob_tail2.PNG" id="8_twlrq"]
-[ext_resource type="Texture2D" uid="uid://ctqmplijy1w7" path="res://art/overworld sprites/bob/bob_tail3.PNG" id="9_2aqmf"]
+[ext_resource type="Script" uid="uid://oi4n1lujibfd" path="res://scripts/bob.gd" id="1_wpjem"]
+[ext_resource type="Texture2D" uid="uid://cmb0xm4gpj1gc" path="res://art/overworld sprites/bob/bob_body.PNG" id="2_026v1"]
+[ext_resource type="Texture2D" uid="uid://ca41hqsqvbelg" path="res://art/overworld sprites/bob/bob_frontleg.PNG" id="3_51f71"]
+[ext_resource type="Texture2D" uid="uid://foocd1ajoxn1" path="res://art/overworld sprites/bob/bob_backleg.PNG" id="4_21558"]
+[ext_resource type="Texture2D" uid="uid://dufl1v4da8n08" path="res://art/overworld sprites/bob/bob_booster.PNG" id="5_eo2fq"]
+[ext_resource type="Texture2D" uid="uid://cflho4hbe05sp" path="res://art/overworld sprites/bob/bob_spark1.PNG" id="6_aty27"]
+[ext_resource type="Texture2D" uid="uid://s45mibupmiji" path="res://art/overworld sprites/bob/bob_spark2.PNG" id="7_x87t2"]
+[ext_resource type="Texture2D" uid="uid://b3uu21f1k3c5" path="res://art/overworld sprites/bob/bob_tail1.PNG" id="8_5q7ld"]
+[ext_resource type="Texture2D" uid="uid://dp7b1y1h5rnf6" path="res://art/overworld sprites/bob/bob_tail2.PNG" id="9_tlgew"]
+[ext_resource type="Texture2D" uid="uid://ctqmplijy1w7" path="res://art/overworld sprites/bob/bob_tail3.PNG" id="10_i1vwh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u7kh7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_i6n4r")
+"texture": ExtResource("6_aty27")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_muvn3")
+"texture": ExtResource("7_x87t2")
 }],
 "loop": true,
 "name": &"default",
@@ -328,28 +328,31 @@ _data = {
 &"run": SubResource("Animation_b71mi")
 }
 
-[node name="Node2D" type="Node2D" unique_id=1730889208]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lha7"]
+size = Vector2(314.10556, 263.44183)
+
+[node name="Node2D" type="Area2D" unique_id=792739265]
 rotation = 0.0079679005
-script = ExtResource("1_b5fkr")
+script = ExtResource("1_wpjem")
 
 [node name="body" type="Sprite2D" parent="." unique_id=1648090309]
-texture = ExtResource("1_f51ti")
+texture = ExtResource("2_026v1")
 
 [node name="frontleg" type="Sprite2D" parent="body" unique_id=661856320]
 position = Vector2(-10, 50)
-texture = ExtResource("2_b5fkr")
+texture = ExtResource("3_51f71")
 offset = Vector2(10, -50)
 
 [node name="backleg" type="Sprite2D" parent="body" unique_id=767139965]
 show_behind_parent = true
 position = Vector2(-100, 45)
-texture = ExtResource("3_0cnkt")
+texture = ExtResource("4_21558")
 offset = Vector2(120, -50)
 
 [node name="booster" type="Sprite2D" parent="body" unique_id=1417430427]
 position = Vector2(55.999996, 56)
 rotation = 0.38067088
-texture = ExtResource("4_oukea")
+texture = ExtResource("5_eo2fq")
 offset = Vector2(-50, -60)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="body" unique_id=1177439382]
@@ -359,17 +362,17 @@ frame_progress = 0.48815796
 [node name="tail" type="Sprite2D" parent="body" unique_id=1764126956]
 show_behind_parent = true
 position = Vector2(38, -101)
-texture = ExtResource("7_8m5sf")
+texture = ExtResource("8_5q7ld")
 offset = Vector2(-40, 100)
 
 [node name="mid" type="Sprite2D" parent="body/tail" unique_id=377069591]
 position = Vector2(98, -31)
-texture = ExtResource("8_twlrq")
+texture = ExtResource("9_tlgew")
 offset = Vector2(-130, 120)
 
 [node name="tip" type="Sprite2D" parent="body/tail/mid" unique_id=852031154]
 position = Vector2(34, -57)
-texture = ExtResource("9_2aqmf")
+texture = ExtResource("10_i1vwh")
 offset = Vector2(-160, 160)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1955335307]
@@ -378,3 +381,8 @@ anim_player = NodePath("../AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=901753863]
 libraries/ = SubResource("AnimationLibrary_6wukj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1025440079]
+position = Vector2(-65.23103, -28.513067)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_0lha7")

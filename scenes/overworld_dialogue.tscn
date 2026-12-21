@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bywlxuywg2bd3"]
+
+[ext_resource type="Script" uid="uid://4flxiovpw3rr" path="res://scripts/dialogue.gd" id="1_ojruo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2rag"]
+bg_color = Color(1, 0.972, 0.86, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+expand_margin_left = 20.0
+expand_margin_top = 10.0
+expand_margin_right = 20.0
+expand_margin_bottom = 10.0
+
+[node name="Node2D" type="Node2D" unique_id=714233095]
+script = ExtResource("1_ojruo")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=571692125]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -40.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2rag")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1233135118]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "blah blah text odjowiejdiwjd diowedjwoedj oiwejdowejdowe oeidwejdowejd oeidwejdw woiedijwejdwe"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1

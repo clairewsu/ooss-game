@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://cak87vit0i6qr"]
 
-[ext_resource type="Script" uid="uid://bq6jb5fbhplcg" path="res://scenes/main.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://bq6jb5fbhplcg" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://blx7a0120gkr8" path="res://art/bg_clouds.PNG" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://buc1o70somnwe" path="res://art/bg_buildingsback.PNG" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://4uh04nbqhkww" path="res://art/bg_bridge.PNG" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://dbch611bsggmm" path="res://art/bg_buildingsfront.PNG" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://c71s6cfmixhoe" path="res://art/fg_bridge.PNG" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://d0tnwu6sa4v6j" path="res://art/fg_clouds.PNG" id="6_tefeu"]
+
+[sub_resource type="Curve2D" id="Curve2D_o6xl0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1734, 535, 0, 0, 0, 0, 1854, 472, 0, 0, 0, 0, 2040, 403, 0, 0, 0, 0, 2203, 436, 0, 0, 0, 0, 2326, 506)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(155.5, 763.5)
 
 [node name="Node" type="Node" unique_id=258793156]
 script = ExtResource("1_o5qli")
@@ -50,6 +59,9 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("5_tbgi4")
 centered = false
 
+[node name="Path2D" type="Path2D" parent="bridge" unique_id=1644079422]
+curve = SubResource("Curve2D_o6xl0")
+
 [node name="front_cloud" type="Parallax2D" parent="." unique_id=431428431]
 z_index = 1000
 scroll_offset = Vector2(3, 0)
@@ -61,3 +73,21 @@ repeat_times = 5
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("6_tefeu")
 centered = false
+
+[node name="leftlimit" type="Area2D" parent="." unique_id=669638113]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftlimit" unique_id=1471585709]
+position = Vector2(56.5, 376.25)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="rightlimit" type="Area2D" parent="." unique_id=576266944]
+position = Vector2(-130, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightlimit" unique_id=1146140864]
+position = Vector2(2359.25, 378)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[connection signal="area_entered" from="leftlimit" to="." method="_on_leftlimit_area_entered"]
+[connection signal="area_exited" from="leftlimit" to="." method="_on_leftlimit_area_exited"]
+[connection signal="area_entered" from="rightlimit" to="." method="_on_rightlimit_area_entered"]
+[connection signal="area_exited" from="rightlimit" to="." method="_on_rightlimit_area_exited"]

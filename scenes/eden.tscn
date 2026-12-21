@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://c76k7lng5iyod"]
+
+[ext_resource type="Script" uid="uid://5lsp22jvgg2y" path="res://scripts/eden.gd" id="1_lbann"]
+[ext_resource type="Texture2D" uid="uid://cugi3lg205i4" path="res://art/overworld sprites/eden/eden_body.PNG" id="2_10q3i"]
+[ext_resource type="Texture2D" uid="uid://768xapu15u5m" path="res://art/overworld sprites/eden/eden_frontarm.PNG" id="3_n4ity"]
+[ext_resource type="Texture2D" uid="uid://b2cidesgi3tnn" path="res://art/overworld sprites/eden/eden_fronthand.PNG" id="4_v1h4u"]
+[ext_resource type="Texture2D" uid="uid://c1ow8v4i3gv0l" path="res://art/overworld sprites/eden/eden_backarm.PNG" id="5_3548q"]
+[ext_resource type="Texture2D" uid="uid://bis6nqdhfsdqg" path="res://art/overworld sprites/eden/eden_backhand.PNG" id="6_4e6uw"]
+[ext_resource type="Texture2D" uid="uid://cjkr04e0s0c3m" path="res://art/overworld sprites/eden/eden_frontleg.PNG" id="7_vpkyy"]
+[ext_resource type="Texture2D" uid="uid://jbpwbcw3mm5j" path="res://art/overworld sprites/eden/eden_frontfoot.PNG" id="8_hsh8q"]
+[ext_resource type="Texture2D" uid="uid://p27bhfdcdk77" path="res://art/overworld sprites/eden/eden_backleg.PNG" id="9_d47kd"]
+[ext_resource type="Texture2D" uid="uid://2hhrr3kfpr84" path="res://art/overworld sprites/eden/eden_backfoot.PNG" id="10_3obiy"]
+[ext_resource type="Texture2D" uid="uid://cc080r5lh8g4r" path="res://art/overworld sprites/eden/eden_head.PNG" id="11_2wwoj"]
+[ext_resource type="Texture2D" uid="uid://b6yrcdevkyuho" path="res://art/overworld sprites/eden/eden_eye.PNG" id="12_j40d2"]
+[ext_resource type="Texture2D" uid="uid://b6t6p8pjji01v" path="res://art/overworld sprites/eden/eden_goggle.PNG" id="13_xc5j3"]
+[ext_resource type="Texture2D" uid="uid://dw7m5fcucjmvc" path="res://art/overworld sprites/eden/eden_coat.PNG" id="14_utspe"]
+
+[sub_resource type="Animation" id="Animation_26kis"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body/frontarm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("body/frontarm/hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body/backarm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body/backarm/hand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("frontleg:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("frontleg/foot:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("backleg:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("backleg/foot:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xbfcx"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body/frontarm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("body/frontarm/hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body/backarm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body/backarm/hand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("frontleg:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("frontleg/foot:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("backleg:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("backleg/foot:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_7nhd5"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body/frontarm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.59415734, -0.7065795, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("body/frontarm/hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.8080874436733748, 0.7159104, 0.6649704450098399, 0.825540736193318]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body/backarm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.2169119, 0.49055868, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body/backarm/hand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.6361003, 2.1416802, 1.445132620651305]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("backleg:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.10113126, 0.59847397, 0.4186273, -0.62857795, -0.4110228, -0.6921989]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("backleg/foot:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.31216568, -0.8528111, -0.39835864, 0.30060875, -0.28504178]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("frontleg:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.36652538, -0.13017005, -0.3039408, 0.30125648, 0.7569644, 0.6373583]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("frontleg/foot:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.17576578, -0.25499812, -1.0034469, -0.58696544]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_52all"]
+_data = {
+&"RESET": SubResource("Animation_26kis"),
+&"idle": SubResource("Animation_xbfcx"),
+&"run": SubResource("Animation_7nhd5")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xbfcx"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pftui"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t8lag"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jko1g"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xbfcx"]
+states/Start/position = Vector2(201, 100.25)
+states/idle/node = SubResource("AnimationNodeAnimation_xbfcx")
+states/idle/position = Vector2(351.5, 60.5)
+states/run/node = SubResource("AnimationNodeAnimation_pftui")
+states/run/position = Vector2(517.5, 51)
+transitions = ["idle", "run", SubResource("AnimationNodeStateMachineTransition_t8lag"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_jko1g")]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xbfcx"]
+radius = 27.0
+height = 260.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lbann"]
+radius = 340.0
+
+[node name="OverworldSprite" type="Area2D" unique_id=1632135686]
+script = ExtResource("1_lbann")
+
+[node name="body" type="Sprite2D" parent="." unique_id=483625248]
+z_index = -2
+texture = ExtResource("2_10q3i")
+
+[node name="frontarm" type="Sprite2D" parent="body" unique_id=1242699298]
+z_index = 1
+position = Vector2(9, 48)
+texture = ExtResource("3_n4ity")
+offset = Vector2(-10, -50)
+
+[node name="hand" type="Sprite2D" parent="body/frontarm" unique_id=1731412926]
+show_behind_parent = true
+position = Vector2(10, 30)
+texture = ExtResource("4_v1h4u")
+offset = Vector2(-20, -80)
+
+[node name="backarm" type="Sprite2D" parent="body" unique_id=1747406051]
+show_behind_parent = true
+z_index = -1
+position = Vector2(-18.999998, 41.999992)
+texture = ExtResource("5_3548q")
+offset = Vector2(20, -50)
+
+[node name="hand" type="Sprite2D" parent="body/backarm" unique_id=316757172]
+show_behind_parent = true
+z_index = -4
+position = Vector2(-11.000002, 37.000008)
+texture = ExtResource("6_4e6uw")
+offset = Vector2(30, -85)
+
+[node name="frontleg" type="Sprite2D" parent="." unique_id=1163029620]
+z_index = -3
+position = Vector2(3, 109)
+texture = ExtResource("7_vpkyy")
+offset = Vector2(0, -110)
+
+[node name="foot" type="Sprite2D" parent="frontleg" unique_id=666209505]
+show_behind_parent = true
+position = Vector2(1, 42.999992)
+texture = ExtResource("8_hsh8q")
+offset = Vector2(0, -150)
+
+[node name="backleg" type="Sprite2D" parent="." unique_id=1711451127]
+z_index = -4
+position = Vector2(-22, 115)
+texture = ExtResource("9_d47kd")
+offset = Vector2(20, -120)
+
+[node name="foot" type="Sprite2D" parent="backleg" unique_id=1868532299]
+show_behind_parent = true
+position = Vector2(0, 37)
+texture = ExtResource("10_3obiy")
+offset = Vector2(20, -150)
+
+[node name="head" type="Sprite2D" parent="." unique_id=1195858328]
+texture = ExtResource("11_2wwoj")
+
+[node name="eye" type="Sprite2D" parent="head" unique_id=696437798]
+texture = ExtResource("12_j40d2")
+
+[node name="goggles" type="Sprite2D" parent="head" unique_id=909514370]
+visible = false
+texture = ExtResource("13_xc5j3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1084116798]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=278575628]
+libraries/ = SubResource("AnimationLibrary_52all")
+tree_root = SubResource("AnimationNodeStateMachine_xbfcx")
+
+[node name="back part" type="Sprite2D" parent="." unique_id=1921079524]
+z_index = -6
+position = Vector2(-4, 45)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("14_utspe")
+offset = Vector2(0, -50)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1096562101]
+limit_left = -100
+limit_right = 2250
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345368271]
+visible = false
+position = Vector2(-9, 95)
+shape = SubResource("CapsuleShape2D_xbfcx")
+
+[node name="interactionarea" type="Area2D" parent="." unique_id=2059385201]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactionarea" unique_id=1110848913]
+position = Vector2(-6, 86)
+shape = SubResource("CircleShape2D_lbann")

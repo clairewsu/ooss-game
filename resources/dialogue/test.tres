@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://csrj2o4srnvj"]
+
+[ext_resource type="Script" uid="uid://dehtxbyqew2b4" path="res://scripts/dialogues/test.gd" id="1_0s42h"]
+
+[resource]
+script = ExtResource("1_0s42h")
+speaker_name = 0
+text = "hi lol"
+override = null
+delay = 1
