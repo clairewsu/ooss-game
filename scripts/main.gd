@@ -8,8 +8,12 @@ var bob_scene=load("res://scenes/bob.tscn")
 var follow=true
 var mc
 var dialogues=[]
+var cutscenes=[]
 var data:Resource
-var success=false
+var cutscene_data:Resource
+var current_convo=1
+var buffer=false
+signal success
 
 
 # Called when the node enters the scene tree for the first time.
@@ -23,21 +27,24 @@ func _ready() -> void:
 	bob.xscale=.5
 	solaris.z_index=bob.z_index+10
 	eden.z_index=bob.z_index+11
-	bob.position=Vector2(0,375)
-	solaris.position=Vector2(300,425)
-	eden.position=Vector2(500,425)
-	solaris.interact.connect(interaction)
+	bob.position=Vector2(250,375)
+	solaris.position=Vector2(500,425)
+	eden.position=Vector2(100,425)
+	change_mc(solaris)
 	for file_name in ResourceLoader.list_directory("res://resources/dialogue/"):
 		if file_name.ends_with(".tres"):
 			var file = ResourceLoader.load("res://resources/dialogue/" + file_name)
 			dialogues.append(file)
-	mc=eden
-	mc.get_node("Camera2D").make_current()
+	for file_name in ResourceLoader.list_directory("res://resources/cutscenes/"):
+		if file_name.ends_with(".tres"):
+			var file = ResourceLoader.load("res://resources/cutscenes/" + file_name)
+			cutscenes.append(file)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	change_y(mc)
+	if typeof(mc)==24:
+		change_y(mc)
 	if follow:
 		if abs(bob.position.x-solaris.position.x)<300:
 			bob.velocity=0
@@ -54,43 +61,116 @@ func change_y(guy):
 
 
 func _on_leftlimit_area_entered(area: Area2D) -> void:
-	if area==mc:
-		mc.disabled="left"
-		mc.speak(mc.fallingoffdialogue,false,1)
+	if typeof(mc)==24:
+		if area==mc:
+			mc.disabled="left"
+			mc.speak(mc.fallingoffdialogue,false,1)
 
 
 func _on_leftlimit_area_exited(area: Area2D) -> void:
-	if area==mc:
-		mc.disabled="nothing"
+	if typeof(mc)==24:
+		if area==mc:
+			mc.disabled="nothing"
 
 
 func _on_rightlimit_area_entered(area: Area2D) -> void:
-	if area==mc:
-		mc.disabled="right"
-		mc.speak("It's blocked off by debris.",false,1)
+	if typeof(mc)==24:
+		if area==mc:
+			mc.disabled="right"
+			mc.speak("It's blocked off by debris.",false,1)
 
 
 func _on_rightlimit_area_exited(area: Area2D) -> void:
-	if area==mc:
-		mc.disabled="nothing"
+	if typeof(mc)==24:
+		if area==mc:
+			mc.disabled="nothing"
 		
-func interaction():
-	success=false
-	if dialogues.size()>0:
-		load_dialogue("test")
+func interaction(area):
+	if not buffer:
+		match current_convo:
+			0:
+				if get_tree().get_node_count_in_group("dialogue")==0:
+					if eden.global_position.y>800:
+						eden.queue_free()
+						current_convo=-1
+					else:
+						eden.velocity=-1
+						eden.global_position.y+=200*get_process_delta_time()
+			1:
+				if area==$leftlimit:
+					load_convo(1,"none")
+				if area==$cutscenetrigger:
+					load_cutscene(1,solaris)
 	
 func load_dialogue(name):
-	var path=str("res://resources/dialogue/"+name+".tres")
+	var path=str("res://resources/dialogue/"+name) #which includes the .tres part
 	var the=load(path)
 	if the in dialogues:
 		if not the.override and get_tree().get_node_count_in_group("dialogue")!=0:
-			return
+			return "fail"
 		data=the
 		match data.speaker_name:
 			0:
 				data.speaker=solaris
+				data.other=eden
 			1:
 				data.speaker=eden
+				data.other=solaris
+		data.bob=bob
 		data.speaker.speak(data.text,data.override,data.delay)
+		success.emit()
 		dialogues.erase(the)
-		success=true
+	else:
+		return "fail"
+		
+func load_convo(num,newmc):
+	buffer=true
+	var dialogue_queue=[]
+	for file_name in ResourceLoader.list_directory("res://resources/dialogue/"):
+		if file_name.contains(str("convo"+str(num)+"_")):
+			dialogue_queue.append(file_name)
+	dialogue_queue.sort()
+	for i in dialogue_queue:
+		if not load_dialogue(i)=="fail":
+			if typeof(mc)==24:
+				mc.velocity=0
+			mc="none"
+			if i==dialogue_queue[dialogue_queue.size()-1]:
+				change_mc(newmc)
+				current_convo-=1
+	await get_tree().create_timer(.2).timeout
+	buffer=false
+	
+func load_cutscene(num,newmc):
+	var path=str("res://resources/cutscenes/cutscene"+str(num)+".tres")
+	var the=load(path)
+	if the in cutscenes:
+		mc.velocity=0
+		mc="none"
+		$cutscene.show()
+		solaris.visible=false
+		eden.visible=false
+		bob.visible=false
+		cutscene_data=the
+		for i in cutscene_data.steps:
+			$cutscene.queue_text(i.speaker,i.text,i.leftsprite,i.rightsprite,i.bg)
+		$cutscene.done.connect(on_done.bind(num,newmc))
+		cutscenes.erase(the)
+
+func change_mc(new):
+	if typeof(new)==24:
+		if typeof(mc)==24:
+			mc.interact.disconnect(interaction)
+		mc=new
+		mc.interact.connect(interaction)
+		mc.get_node("Camera2D").make_current()
+		
+func on_done(num,newmc):
+	$cutscene.hide()
+	solaris.visible=true
+	eden.visible=true
+	bob.visible=true
+	var after_path=str("cutscene"+str(num)+"_after.tres")
+	if ResourceLoader.exists(str("res://resources/dialogue/"+after_path)):
+		load_dialogue(after_path)
+	change_mc(newmc)

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="dialoguehelper" format=3 uid="uid://c1rdro02y7w8k"]
+
+[ext_resource type="Script" uid="uid://0ki8o64a5fva" path="res://scripts/dialoguehelper.gd" id="1_m0qn4"]
+
+[resource]
+script = ExtResource("1_m0qn4")
+speaker_name = 0
+text = "You... you're actually gonna jump? "

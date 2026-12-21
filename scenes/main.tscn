@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dbch611bsggmm" path="res://art/bg_buildingsfront.PNG" id="4_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://c71s6cfmixhoe" path="res://art/fg_bridge.PNG" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://d0tnwu6sa4v6j" path="res://art/fg_clouds.PNG" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://dyyiccvi5vx2b" path="res://scenes/textengine.tscn" id="8_tipki"]
 
 [sub_resource type="Curve2D" id="Curve2D_o6xl0"]
 _data = {
@@ -16,6 +17,9 @@ point_count = 5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
 size = Vector2(155.5, 763.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(419, 711)
 
 [node name="Node" type="Node" unique_id=258793156]
 script = ExtResource("1_o5qli")
@@ -86,6 +90,15 @@ position = Vector2(-130, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rightlimit" unique_id=1146140864]
 position = Vector2(2359.25, 378)
 shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="cutscene" parent="." unique_id=965177419 instance=ExtResource("8_tipki")]
+visible = false
+
+[node name="cutscenetrigger" type="Area2D" parent="." unique_id=1236465136]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cutscenetrigger" unique_id=1812917638]
+position = Vector2(1011, 349)
+shape = SubResource("RectangleShape2D_85g3d")
 
 [connection signal="area_entered" from="leftlimit" to="." method="_on_leftlimit_area_entered"]
 [connection signal="area_exited" from="leftlimit" to="." method="_on_leftlimit_area_exited"]

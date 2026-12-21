@@ -474,8 +474,8 @@ position = Vector2(-9, 95)
 shape = SubResource("CapsuleShape2D_xbfcx")
 
 [node name="interactionarea" type="Area2D" parent="." unique_id=1119198173]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactionarea" unique_id=1564453348]
 position = Vector2(-6, 66)

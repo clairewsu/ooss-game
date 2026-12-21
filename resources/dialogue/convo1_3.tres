@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="dialoguehelper" format=3 uid="uid://c4ghpka0m6ock"]
+
+[ext_resource type="Script" uid="uid://0ki8o64a5fva" path="res://scripts/dialoguehelper.gd" id="1_xmg7m"]
+
+[resource]
+script = ExtResource("1_xmg7m")
+speaker_name = 0
+text = "But what if there are, like, dragons down there or something?"

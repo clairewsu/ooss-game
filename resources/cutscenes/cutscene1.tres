@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://0i73txfs8vix"]
+
+[ext_resource type="Script" uid="uid://dyu2a6pvsfyc3" path="res://scripts/cutscenehelper2.gd" id="1_u71yg"]
+[ext_resource type="Script" uid="uid://b3frs4b6dyaef" path="res://scripts/cutscenehelper.gd" id="2_06cgh"]
+[ext_resource type="Texture2D" uid="uid://bin07xxgeovap" path="res://art/cutscene sprites/eden/cutscene_eden_hanging1.PNG" id="3_7ptut"]
+[ext_resource type="Texture2D" uid="uid://kks8ldcejjem" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup1.PNG" id="4_odckl"]
+
+[sub_resource type="Resource" id="Resource_ccfhn"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("3_7ptut")
+rightsprite = ExtResource("4_odckl")
+text = "placeholder dialogue ill put the real one in here later"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_5biee"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("3_7ptut")
+rightsprite = ExtResource("4_odckl")
+text = "lmao okay"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[resource]
+script = ExtResource("1_u71yg")
+steps = Array[ExtResource("2_06cgh")]([SubResource("Resource_ccfhn"), SubResource("Resource_5biee")])

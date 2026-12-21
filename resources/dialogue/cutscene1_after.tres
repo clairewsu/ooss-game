@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://cvumr84uo2jah"]
+
+[ext_resource type="Script" uid="uid://7ortgeo001hj" path="res://scripts/dialogues/cutscene1_after.gd" id="1_xoww2"]
+
+[resource]
+script = ExtResource("1_xoww2")
+speaker_name = 0
+text = "Is that... a parachute pack?"
+override = true
+delay = 2

@@ -1,7 +1,7 @@
 extends Node2D
 var words:String
 var text_queue=[]
-var delay=null
+var delay=0
 var next=false
 @onready var text=$PanelContainer/RichTextLabel
 var tween:Tween
@@ -61,7 +61,7 @@ func show_text():
 
 func change_state(next_state):
 	current_state=next_state
-	if next_state==state.finished and delay!=null:
+	if next_state==state.finished and delay>0:
 		await get_tree().create_timer(delay).timeout
 		done.emit()
 		tween=create_tween()

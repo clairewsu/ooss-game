@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="dialoguehelper" format=3 uid="uid://b04rt6n8rgyv2"]
+
+[ext_resource type="Script" uid="uid://0ki8o64a5fva" path="res://scripts/dialoguehelper.gd" id="1_b0lfp"]
+
+[resource]
+script = ExtResource("1_b0lfp")
+speaker_name = 1
+text = "You know, if you were any less horrible I would've offered for you to come with me, but as far as I care you can stay here for the rest of your life."
+override = true
