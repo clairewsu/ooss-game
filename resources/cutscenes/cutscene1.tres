@@ -1,26 +1,130 @@
-[gd_resource type="Resource" format=3 uid="uid://0i73txfs8vix"]
+[gd_resource type="Resource" script_class="eventdata" format=3 uid="uid://0i73txfs8vix"]
 
 [ext_resource type="Script" uid="uid://dyu2a6pvsfyc3" path="res://scripts/cutscenehelper2.gd" id="1_u71yg"]
 [ext_resource type="Script" uid="uid://b3frs4b6dyaef" path="res://scripts/cutscenehelper.gd" id="2_06cgh"]
 [ext_resource type="Texture2D" uid="uid://bin07xxgeovap" path="res://art/cutscene sprites/eden/cutscene_eden_hanging1.PNG" id="3_7ptut"]
 [ext_resource type="Texture2D" uid="uid://kks8ldcejjem" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup1.PNG" id="4_odckl"]
+[ext_resource type="Texture2D" uid="uid://b6ph0niiymqgu" path="res://art/cutscene sprites/eden/cutscene_eden_hanging2.PNG" id="5_4tcuc"]
+[ext_resource type="Texture2D" uid="uid://bvm5upt4qxpv7" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup2.PNG" id="6_k0n6x"]
+[ext_resource type="Texture2D" uid="uid://bbyvgvmoeqwpj" path="res://art/cutscene sprites/eden/cutscene_eden_hanging_pointing.PNG" id="7_f7nne"]
+[ext_resource type="Texture2D" uid="uid://cvgf83wh430x4" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup3.PNG" id="8_etfw0"]
+[ext_resource type="Texture2D" uid="uid://befvupgvejx7g" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup_4.PNG" id="9_nl18e"]
+[ext_resource type="Texture2D" uid="uid://bkaobpx0prg78" path="res://art/cutscene sprites/eden/cutscene_eden_hanging3.PNG" id="10_n2pq0"]
+[ext_resource type="Texture2D" uid="uid://fyi0mtxkt602" path="res://art/cutscene sprites/eden/cutscene_eden_hanging4.PNG" id="11_bjbw2"]
+[ext_resource type="Texture2D" uid="uid://c4jti0jj50amg" path="res://art/cutscene sprites/eden/cutscene_eden_hanging_sigh.PNG" id="12_7l34t"]
+[ext_resource type="Texture2D" uid="uid://ps4onkr3dvwt" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup_sigh.PNG" id="13_1jg7d"]
+[ext_resource type="Texture2D" uid="uid://diy5g4jf76bva" path="res://art/cutscene sprites/eden/cutscene_eden_hanging_eyeroll.PNG" id="14_5lvle"]
+[ext_resource type="Texture2D" uid="uid://cxjfebtt2k2yk" path="res://art/cutscene sprites/eden/cutscene_eden_hanging5.PNG" id="15_8lp1x"]
+[ext_resource type="Texture2D" uid="uid://f3q6hgmqv3f7" path="res://art/cutscene sprites/eden/cutscene_eden_hanging6.PNG" id="16_8qh1q"]
+[ext_resource type="Texture2D" uid="uid://c4b6pn2rxudl3" path="res://art/cutscene sprites/solaris/cutscene_solaris_goggles.PNG" id="17_7ylgp"]
+[ext_resource type="Texture2D" uid="uid://cionh1cvaowhi" path="res://art/cutscene sprites/eden/cutscee_eden_hanging_take.PNG" id="18_ulidk"]
+[ext_resource type="Texture2D" uid="uid://b3us4p2sm3xjp" path="res://art/cutscene sprites/solaris/cutscene_solaris_give1.PNG" id="19_28ppt"]
+[ext_resource type="Texture2D" uid="uid://cf2hcaqgmwj61" path="res://art/cutscene sprites/solaris/cutscene_solaris_give2.PNG" id="20_rr6li"]
 
 [sub_resource type="Resource" id="Resource_ccfhn"]
 script = ExtResource("2_06cgh")
 speaker = 1
 leftsprite = ExtResource("3_7ptut")
 rightsprite = ExtResource("4_odckl")
-text = "placeholder dialogue ill put the real one in here later"
+text = "Let me go, you big metal monster!"
 metadata/_custom_type_script = "uid://b3frs4b6dyaef"
 
 [sub_resource type="Resource" id="Resource_5biee"]
 script = ExtResource("2_06cgh")
 speaker = 2
-leftsprite = ExtResource("3_7ptut")
+leftsprite = ExtResource("5_4tcuc")
+rightsprite = ExtResource("6_k0n6x")
+text = "I was just joking about jumping, you know? It would be a shame for you to die."
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_lpai3"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("7_f7nne")
+rightsprite = ExtResource("8_etfw0")
+text = "I should have never trusted you for an instant! All you care about is making me stay!"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_p58b2"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("5_4tcuc")
+rightsprite = ExtResource("9_nl18e")
+text = "And why are you so bent on leaving? Can't you just imagine everything we could do here together? We could revive the whole kingdom!"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_vcopl"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("10_n2pq0")
 rightsprite = ExtResource("4_odckl")
-text = "lmao okay"
+text = "I can't just leave behind everyone I know!"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_at62f"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("11_bjbw2")
+rightsprite = ExtResource("6_k0n6x")
+text = "Why not? What can they offer that I can't?"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_o3gmk"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("12_7l34t")
+rightsprite = ExtResource("4_odckl")
+text = "...nevermind. Can you please just let me go?"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_qeqkn"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("11_bjbw2")
+rightsprite = ExtResource("13_1jg7d")
+text = "Fine, it's not very useful or interesting to have you hanging there anyway. If you promise not to do anything stupid, I'll have Bob release you."
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_wiohn"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("14_5lvle")
+rightsprite = ExtResource("4_odckl")
+text = "I can't promise you anything."
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_vw4tu"]
+script = ExtResource("2_06cgh")
+speaker = 1
+leftsprite = ExtResource("15_8lp1x")
+rightsprite = ExtResource("4_odckl")
+text = "Give me your goggles."
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_0fpfm"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("16_8qh1q")
+rightsprite = ExtResource("17_7ylgp")
+text = "Huh?"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_5j3ry"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("18_ulidk")
+rightsprite = ExtResource("19_28ppt")
+text = "I mean sure, I guess..."
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_k6d0q"]
+script = ExtResource("2_06cgh")
+speaker = 2
+leftsprite = ExtResource("18_ulidk")
+rightsprite = ExtResource("20_rr6li")
+text = "Wait, what are you going to do with them?"
 metadata/_custom_type_script = "uid://b3frs4b6dyaef"
 
 [resource]
 script = ExtResource("1_u71yg")
-steps = Array[ExtResource("2_06cgh")]([SubResource("Resource_ccfhn"), SubResource("Resource_5biee")])
+steps = Array[ExtResource("2_06cgh")]([SubResource("Resource_ccfhn"), SubResource("Resource_5biee"), SubResource("Resource_lpai3"), SubResource("Resource_p58b2"), SubResource("Resource_vcopl"), SubResource("Resource_at62f"), SubResource("Resource_o3gmk"), SubResource("Resource_qeqkn"), SubResource("Resource_wiohn"), SubResource("Resource_vw4tu"), SubResource("Resource_0fpfm"), SubResource("Resource_5j3ry"), SubResource("Resource_k6d0q")])

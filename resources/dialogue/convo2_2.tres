@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="dialoguehelper" format=3 uid="uid://begp575qgcf7x"]
+
+[ext_resource type="Script" uid="uid://0ki8o64a5fva" path="res://scripts/dialoguehelper.gd" id="1_te0np"]
+
+[resource]
+script = ExtResource("1_te0np")
+speaker_name = 1
+text = "What was that sound? Is something coming?"

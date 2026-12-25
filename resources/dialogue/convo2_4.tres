@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="dialoguehelper" format=3 uid="uid://cwpks1ncnts6e"]
+
+[ext_resource type="Script" uid="uid://0ki8o64a5fva" path="res://scripts/dialoguehelper.gd" id="1_a7uc6"]
+
+[resource]
+script = ExtResource("1_a7uc6")
+speaker_name = 0
+text = "It is! Finally! I've waited years, no, centuries for this!"

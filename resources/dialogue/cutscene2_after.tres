@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cx4kuw6gknf2r"]
+
+[ext_resource type="Script" uid="uid://ccd6kps6mm6oo" path="res://scripts/dialogues/cutscene2_after.gd" id="1_fbxbp"]
+
+[resource]
+script = ExtResource("1_fbxbp")
+speaker_name = 0
+text = "Bob? Get that human back here."
+delay = 2

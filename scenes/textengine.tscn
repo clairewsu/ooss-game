@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://dyyiccvi5vx2b"]
 
 [ext_resource type="Script" uid="uid://ckhad2va4xbw0" path="res://scripts/textengine.gd" id="1_c5tn5"]
-[ext_resource type="Texture2D" uid="uid://bin07xxgeovap" path="res://art/cutscene sprites/eden/cutscene_eden_hanging1.PNG" id="2_nl23s"]
-[ext_resource type="Texture2D" uid="uid://kks8ldcejjem" path="res://art/cutscene sprites/solaris/cutscene_solaris_lookup1.PNG" id="3_t30qx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxd4y"]
 bg_color = Color(0.97, 0.9518933, 0.9021, 1)
@@ -11,23 +9,22 @@ corner_radius_top_right = 30
 expand_margin_left = 50.0
 expand_margin_top = 30.0
 expand_margin_right = 50.0
-expand_margin_bottom = 30.0
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=965177419]
 script = ExtResource("1_c5tn5")
 
 [node name="bgtexture" type="TextureRect" parent="." unique_id=2058501407]
+z_index = -2
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="leftsprite" type="Sprite2D" parent="." unique_id=149112484]
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("2_nl23s")
 centered = false
 
 [node name="rightsprite" type="Sprite2D" parent="." unique_id=308028721]
+z_index = -1
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("3_t30qx")
 centered = false
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2145681516]
@@ -37,9 +34,8 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -450.0
-offset_top = -130.0
+offset_top = -100.0
 offset_right = 450.0
-offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -58,12 +54,12 @@ autowrap_mode = 2
 
 [node name="rightsprite_speech" type="Polygon2D" parent="." unique_id=1763834015]
 visible = false
-position = Vector2(865, 435)
+position = Vector2(865, 465)
 color = Color(0.97, 0.9518933, 0.9021, 1)
 polygon = PackedVector2Array(-1, 17, -2, 59, 50, 59)
 
 [node name="leftsprite_speech" type="Polygon2D" parent="." unique_id=2039211613]
 visible = false
-position = Vector2(248, 435)
+position = Vector2(248, 465)
 color = Color(0.97, 0.9518933, 0.9021, 1)
 polygon = PackedVector2Array(50, 18, -2, 59, 50, 59)

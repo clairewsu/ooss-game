@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cqvqst5ubvlpo"]
+
+[ext_resource type="Script" uid="uid://dd2riieb4fghs" path="res://scripts/dialogues/cutscene3_after.gd" id="1_sdrug"]
+
+[resource]
+script = ExtResource("1_sdrug")
+speaker_name = 0
+text = "Fantastic, come on!"
+delay = 1

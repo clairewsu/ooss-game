@@ -9,7 +9,7 @@ var bg_queue=[]
 var stop=false
 signal done
 
-enum state {ready,reading,finished}
+enum state {ready,reading,finished,waiting}
 var current_state=state.ready
 
 # Called when the node enters the scene tree for the first time.
@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 				show_text()
 			else:
 				done.emit()
+				change_state(state.waiting)
 		#state.finished:
 			#if $AudioStreamPlayer2D.playing:
 			#	$AudioStreamPlayer2D.stop()
@@ -56,15 +57,12 @@ func show_text():
 		0:
 			$leftsprite_speech.hide()
 			$rightsprite_speech.hide()
-			text.horizontal_alignment=0
 		1:
 			$leftsprite_speech.show()
 			$rightsprite_speech.hide()
-			text.horizontal_alignment=0
 		2:
 			$leftsprite_speech.hide()
 			$rightsprite_speech.show()
-			text.horizontal_alignment=2
 	text.text=words
 	$PanelContainer.show()
 	text.visible_ratio=0

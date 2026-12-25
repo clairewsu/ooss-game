@@ -466,7 +466,9 @@ offset = Vector2(0, -50)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1096562101]
 limit_left = -100
+limit_top = -215
 limit_right = 2250
+limit_bottom = 865
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345368271]
 position = Vector2(-9, 95)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="eventdata" format=3 uid="uid://cd1ug5ipp01oh"]
+
+[ext_resource type="Script" uid="uid://dyu2a6pvsfyc3" path="res://scripts/cutscenehelper2.gd" id="1_phynl"]
+[ext_resource type="Script" uid="uid://b3frs4b6dyaef" path="res://scripts/cutscenehelper.gd" id="2_v8hpg"]
+[ext_resource type="Texture2D" uid="uid://dqhk454msmvp4" path="res://art/cutscene sprites/solaris/cutscene_solaris_default1.PNG" id="3_gejgr"]
+
+[sub_resource type="Resource" id="Resource_edwdx"]
+script = ExtResource("2_v8hpg")
+speaker = 0
+rightsprite = ExtResource("3_gejgr")
+text = "What was that? (i hv to add a special cutscene bg)"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[sub_resource type="Resource" id="Resource_e3ye6"]
+script = ExtResource("2_v8hpg")
+speaker = 2
+rightsprite = ExtResource("3_gejgr")
+text = "uhh whatever goes here"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[resource]
+script = ExtResource("1_phynl")
+steps = Array[ExtResource("2_v8hpg")]([SubResource("Resource_edwdx"), SubResource("Resource_e3ye6")])

@@ -11,8 +11,9 @@ var dialogues=[]
 var cutscenes=[]
 var data:Resource
 var cutscene_data:Resource
-var current_convo=1
+var current_convo=5
 var buffer=false
+var usedup=false
 signal success
 
 
@@ -27,10 +28,10 @@ func _ready() -> void:
 	bob.xscale=.5
 	solaris.z_index=bob.z_index+10
 	eden.z_index=bob.z_index+11
-	bob.position=Vector2(250,375)
-	solaris.position=Vector2(500,425)
-	eden.position=Vector2(100,425)
-	change_mc(solaris)
+	bob.position=Vector2(2050,375)
+	solaris.position=Vector2(2000,425)
+	eden.position=Vector2(200,425)
+	$Camera2D.global_position.y=325
 	for file_name in ResourceLoader.list_directory("res://resources/dialogue/"):
 		if file_name.ends_with(".tres"):
 			var file = ResourceLoader.load("res://resources/dialogue/" + file_name)
@@ -39,20 +40,27 @@ func _ready() -> void:
 		if file_name.ends_with(".tres"):
 			var file = ResourceLoader.load("res://resources/cutscenes/" + file_name)
 			cutscenes.append(file)
+	eden.get_node("AnimationPlayer").play("kneel")
+	await get_tree().create_timer(.1).timeout
+	eden.get_node("AnimationPlayer").play("get_up")
+	await get_tree().create_timer(1).timeout
+	eden.get_node("AnimationTree").active=true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if typeof(mc)==24:
-		change_y(mc)
+	change_y(solaris)
+	change_y(eden)
+	change_y(bob)
 	if follow:
 		if abs(bob.position.x-solaris.position.x)<300:
 			bob.velocity=0
 		else:
 			bob.velocity=solaris.velocity
-		change_y(bob)
 	if data!=null:
 		data.special_action()
+	if current_convo==5:
+		load_convo(3,eden)
 			
 func change_y(guy):
 	guy.global_position.y=$bridge/Path2D.to_global($bridge/Path2D.curve.sample_baked($bridge/Path2D.curve.get_closest_offset(guy.global_position))).y-104
@@ -97,11 +105,24 @@ func interaction(area):
 						eden.velocity=-1
 						eden.global_position.y+=200*get_process_delta_time()
 			1:
+				$cutscenetrigger/Sprite2D.hide()
+				$cutscenetrigger.position=Vector2(1000,1000)
 				if area==$leftlimit:
 					load_convo(1,"none")
+			2:
 				if area==$cutscenetrigger:
-					load_cutscene(1,solaris)
-	
+					eden.hover=false
+					eden.disabled="nothing"
+					load_cutscene(2,bob)
+			3:
+				load_cutscene(3,eden)
+			4:
+				if (typeof(mc)==24 and mc==solaris) or (typeof(mc)==4 and $cutscene.visible==false):
+					load_convo(2,"none")
+				if area==$cutscenetrigger:
+					$tutorial.hide()
+					load_cutscene(4,solaris)
+
 func load_dialogue(name):
 	var path=str("res://resources/dialogue/"+name) #which includes the .tres part
 	var the=load(path)
@@ -135,9 +156,9 @@ func load_convo(num,newmc):
 			if typeof(mc)==24:
 				mc.velocity=0
 			mc="none"
-			if i==dialogue_queue[dialogue_queue.size()-1]:
-				change_mc(newmc)
-				current_convo-=1
+	if get_tree().get_node_count_in_group("dialogue")==0:
+		change_mc(newmc)
+		current_convo-=1
 	await get_tree().create_timer(.2).timeout
 	buffer=false
 	
@@ -145,7 +166,8 @@ func load_cutscene(num,newmc):
 	var path=str("res://resources/cutscenes/cutscene"+str(num)+".tres")
 	var the=load(path)
 	if the in cutscenes:
-		mc.velocity=0
+		if typeof(mc)==24:
+			mc.velocity=0
 		mc="none"
 		$cutscene.show()
 		solaris.visible=false
@@ -155,6 +177,7 @@ func load_cutscene(num,newmc):
 		for i in cutscene_data.steps:
 			$cutscene.queue_text(i.speaker,i.text,i.leftsprite,i.rightsprite,i.bg)
 		$cutscene.done.connect(on_done.bind(num,newmc))
+		$cutscene.change_state($cutscene.state.ready)
 		cutscenes.erase(the)
 
 func change_mc(new):
@@ -163,10 +186,12 @@ func change_mc(new):
 			mc.interact.disconnect(interaction)
 		mc=new
 		mc.interact.connect(interaction)
+		mc.get_node("Camera2D").global_position.y=325
 		mc.get_node("Camera2D").make_current()
 		
 func on_done(num,newmc):
 	$cutscene.hide()
+	$cutscene.done.disconnect(on_done)
 	solaris.visible=true
 	eden.visible=true
 	bob.visible=true
@@ -174,3 +199,13 @@ func on_done(num,newmc):
 	if ResourceLoader.exists(str("res://resources/dialogue/"+after_path)):
 		load_dialogue(after_path)
 	change_mc(newmc)
+
+func spawn_wall():
+	if not usedup:
+		$cutscenetrigger/Sprite2D.global_position.x=400
+		$cutscenetrigger/Sprite2D.show()
+		await get_tree().create_timer(.1).timeout
+		$cutscenetrigger/Sprite2D.hide()
+		await get_tree().create_timer(.1).timeout
+		$cutscenetrigger/Sprite2D.show()
+		usedup=true

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://b1s1cci1v6e2"]
+
+[ext_resource type="Script" uid="uid://dtnyly33hpsyj" path="res://scripts/dialogues/convo3_1.gd" id="1_wwv1i"]
+
+[resource]
+script = ExtResource("1_wwv1i")
+speaker_name = 1
+text = "What is this place? Did the teleporter finally work?"
+override = true
+delay = 1

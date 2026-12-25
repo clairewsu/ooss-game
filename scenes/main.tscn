@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c71s6cfmixhoe" path="res://art/fg_bridge.PNG" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://d0tnwu6sa4v6j" path="res://art/fg_clouds.PNG" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dyyiccvi5vx2b" path="res://scenes/textengine.tscn" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://cwri65884j7ot" path="res://art/wall.PNG" id="9_85g3d"]
 
 [sub_resource type="Curve2D" id="Curve2D_o6xl0"]
 _data = {
@@ -99,6 +100,28 @@ visible = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cutscenetrigger" unique_id=1812917638]
 position = Vector2(1011, 349)
 shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="cutscenetrigger" unique_id=1203053064]
+visible = false
+position = Vector2(1014.00006, 407)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_85g3d")
+
+[node name="tutorial" type="Label" parent="." unique_id=413739031]
+visible = false
+offset_left = 221.0
+offset_top = 370.0
+offset_right = 399.0
+offset_bottom = 404.0
+theme_override_colors/font_color = Color(0.5662777, 0.4608345, 0.69217646, 1)
+theme_override_font_sizes/font_size = 24
+text = "< L/R to move >"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=796009341]
+limit_left = -100
+limit_top = -215
+limit_right = 2250
+limit_bottom = 865
 
 [connection signal="area_entered" from="leftlimit" to="." method="_on_leftlimit_area_entered"]
 [connection signal="area_exited" from="leftlimit" to="." method="_on_leftlimit_area_exited"]

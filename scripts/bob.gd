@@ -2,7 +2,9 @@ extends Area2D
 var speed=500
 var velocity=0
 var xscale
+var cursor=load("res://art/bob_cursor.PNG")
 @onready var state_machine = $AnimationTree.get("parameters/playback")
+signal interact
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,6 +13,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if typeof(get_parent().mc)==24 and get_parent().mc==self:
+		Input.set_custom_mouse_cursor(cursor)
+		$Camera2D.global_position.y=325
+		velocity=0
+		if Input.is_action_pressed("left") and global_position.x>500:
+			velocity-=1
+		speak("DIRECTIVE: Restrain human by clicking him",false)
+		velocity*=speed
+	else:
+		Input.set_custom_mouse_cursor(null)
 	if velocity!=0:
 		$body/AnimatedSprite2D.visible=true
 		$body/AnimatedSprite2D.play()
@@ -24,3 +36,14 @@ func _process(delta: float) -> void:
 		$body/AnimatedSprite2D.stop()
 		state_machine.travel("idle")
 	global_position.x+=velocity*delta
+	
+func speak(text:String,override:bool,delay=null):
+	if is_instance_valid($dialogue):
+		if override:
+			for i in get_tree().get_nodes_in_group("dialogue"):
+				i.queue_free()
+		elif get_tree().get_node_count_in_group("dialogue")!=0:
+			return
+		$dialogue.show()
+		$dialogue.words=text
+		$dialogue.delay=delay
