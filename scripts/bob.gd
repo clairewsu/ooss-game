@@ -24,6 +24,8 @@ func _process(delta: float) -> void:
 	else:
 		Input.set_custom_mouse_cursor(null)
 	if velocity!=0:
+		if not $AudioStreamPlayer.playing:
+			$AudioStreamPlayer.play()
 		$body/AnimatedSprite2D.visible=true
 		$body/AnimatedSprite2D.play()
 		state_machine.travel("run")
@@ -32,6 +34,7 @@ func _process(delta: float) -> void:
 		else:
 			create_tween().tween_property(self,"scale:x",abs(xscale),.2)
 	else:
+		$AudioStreamPlayer.stop()
 		$body/AnimatedSprite2D.visible=false
 		$body/AnimatedSprite2D.stop()
 		state_machine.travel("idle")

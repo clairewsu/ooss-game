@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b6yrcdevkyuho" path="res://art/overworld sprites/eden/eden_eye.PNG" id="12_j40d2"]
 [ext_resource type="Texture2D" uid="uid://b6t6p8pjji01v" path="res://art/overworld sprites/eden/eden_goggle.PNG" id="13_xc5j3"]
 [ext_resource type="Texture2D" uid="uid://dw7m5fcucjmvc" path="res://art/overworld sprites/eden/eden_coat.PNG" id="14_utspe"]
+[ext_resource type="AudioStream" uid="uid://uwn1en7fa82d" path="res://audio/running lmao 2.mp3" id="15_10q3i"]
 
 [sub_resource type="Animation" id="Animation_lbann"]
 length = 0.001
@@ -1115,3 +1116,7 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactionarea" unique_id=1110848913]
 position = Vector2(-6, 86)
 shape = SubResource("CircleShape2D_lbann")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1615783278]
+stream = ExtResource("15_10q3i")
+bus = &"sfx"

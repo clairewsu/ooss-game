@@ -15,14 +15,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$Camera2D.global_position.y=325
 	if typeof(get_parent().mc)==24 and get_parent().mc==self:
-		$Camera2D.global_position.y=325
 		velocity=0
 		if Input.is_action_pressed("left") and not disabled=="left":
 			velocity-=1
 		if Input.is_action_pressed("right") and not disabled=="right":
 			velocity+=1
 	if velocity!=0:
+		if not $AudioStreamPlayer.playing:
+			$AudioStreamPlayer.play()
 		velocity*=speed
 		state_machine.travel("run")
 		if velocity<0:
@@ -30,6 +32,7 @@ func _process(delta: float) -> void:
 		if velocity>0:
 			scale.x=-abs(scale.x)
 	else:
+		$AudioStreamPlayer.stop()
 		state_machine.travel("idle")
 	global_position.x+=velocity*delta
 	for area in $interactionarea.get_overlapping_areas():

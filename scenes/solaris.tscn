@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c8oktvpy1wp81" path="res://art/overworld sprites/solaris/solaris_eye.PNG" id="12_f0n7k"]
 [ext_resource type="Texture2D" uid="uid://bhkr0fk738hei" path="res://art/overworld sprites/solaris/solaris_goggle.PNG" id="13_m5rar"]
 [ext_resource type="Texture2D" uid="uid://b8jw777mo2ckd" path="res://art/overworld sprites/solaris/solaris_wing.PNG" id="14_1rnhp"]
+[ext_resource type="AudioStream" uid="uid://uwn1en7fa82d" path="res://audio/running lmao 2.mp3" id="15_kutww"]
 
 [sub_resource type="Animation" id="Animation_26kis"]
 resource_name = "RESET"
@@ -480,3 +481,7 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactionarea" unique_id=1564453348]
 position = Vector2(-6, 66)
 shape = SubResource("CircleShape2D_eyhke")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1589662569]
+stream = ExtResource("15_kutww")
+bus = &"sfx"

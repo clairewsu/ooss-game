@@ -19,6 +19,7 @@ signal success
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$AudioStreamPlayer2D.play()
 	add_child(solaris)
 	add_child(bob)
 	add_child(eden)
@@ -100,6 +101,7 @@ func interaction(area):
 				if get_tree().get_node_count_in_group("dialogue")==0:
 					if eden.global_position.y>800:
 						eden.queue_free()
+						load_cutscene(0,"none")
 						current_convo=-1
 					else:
 						eden.velocity=-1
@@ -209,3 +211,10 @@ func spawn_wall():
 		await get_tree().create_timer(.1).timeout
 		$cutscenetrigger/Sprite2D.show()
 		usedup=true
+
+
+func _on_settingsclose_pressed() -> void:
+	$settings/AudioStreamPlayer.play()
+	$settings.hide()
+	if $cutscene.current_state==$cutscene.state.hidden:
+		$cutscene.unhide()

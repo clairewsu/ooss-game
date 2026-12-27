@@ -2,20 +2,21 @@
 
 [ext_resource type="Script" uid="uid://dyu2a6pvsfyc3" path="res://scripts/cutscenehelper2.gd" id="1_phynl"]
 [ext_resource type="Script" uid="uid://b3frs4b6dyaef" path="res://scripts/cutscenehelper.gd" id="2_v8hpg"]
-[ext_resource type="Texture2D" uid="uid://dqhk454msmvp4" path="res://art/cutscene sprites/solaris/cutscene_solaris_default1.PNG" id="3_gejgr"]
+[ext_resource type="Texture2D" uid="uid://clax875qfbjnw" path="res://art/cutscene sprites/cutscene_full1.PNG" id="3_v8hpg"]
+[ext_resource type="Texture2D" uid="uid://bly1dblncihga" path="res://art/cutscene sprites/cutscene_full2.PNG" id="4_gejgr"]
 
 [sub_resource type="Resource" id="Resource_edwdx"]
 script = ExtResource("2_v8hpg")
+bg = ExtResource("3_v8hpg")
 speaker = 0
-rightsprite = ExtResource("3_gejgr")
-text = "What was that? (i hv to add a special cutscene bg)"
+text = "What was that?"
 metadata/_custom_type_script = "uid://b3frs4b6dyaef"
 
 [sub_resource type="Resource" id="Resource_e3ye6"]
 script = ExtResource("2_v8hpg")
-speaker = 2
-rightsprite = ExtResource("3_gejgr")
-text = "uhh whatever goes here"
+bg = ExtResource("4_gejgr")
+speaker = 0
+text = "It sounds about the weight of a human! Could it be?"
 metadata/_custom_type_script = "uid://b3frs4b6dyaef"
 
 [resource]

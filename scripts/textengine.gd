@@ -7,9 +7,10 @@ var leftsprite_queue=[]
 var rightsprite_queue=[]
 var bg_queue=[]
 var stop=false
+var current_speaker:int
 signal done
 
-enum state {ready,reading,finished,waiting}
+enum state {ready,reading,finished,waiting,hidden}
 var current_state=state.ready
 
 # Called when the node enters the scene tree for the first time.
@@ -25,15 +26,21 @@ func _process(delta: float) -> void:
 			else:
 				done.emit()
 				change_state(state.waiting)
-		#state.finished:
-			#if $AudioStreamPlayer2D.playing:
-			#	$AudioStreamPlayer2D.stop()
+		state.finished:
+			if $AudioStreamPlayer.playing:
+				$AudioStreamPlayer.stop()
+		state.hidden:
+			$PanelContainer.hide()
+			$hideui.hide()
+			$settings.hide()
+			$rightsprite_speech.hide()
+			$leftsprite_speech.hide()
 	
 func _unhandled_input(event):
 	match current_state:
 		state.reading:
-			#if not $AudioStreamPlayer2D.playing:
-			#	$AudioStreamPlayer2D.play()
+			if not $AudioStreamPlayer.playing:
+				$AudioStreamPlayer.play()
 			if (event is InputEventKey and event.pressed and not event.is_echo()) or event is InputEventMouseButton and event.pressed:
 				text.visible_ratio=1
 				tween.stop()
@@ -42,14 +49,18 @@ func _unhandled_input(event):
 			if (event is InputEventKey and event.pressed and not event.is_echo()) or event is InputEventMouseButton and event.pressed:
 				change_state(state.ready)
 				hide_text()
+		state.hidden:
+			if (event is InputEventKey and event.pressed and not event.is_echo()) or (event is InputEventMouseButton and event.pressed) and not get_parent().get_node("settings").visible:
+				unhide()
 		
 func hide_text():
 	text.text=""
+	$bgtexture.texture=null
 	
 func show_text():
 	change_state(state.reading)
 	var words=queue.pop_front()
-	var current_speaker=speaker_queue.pop_front()
+	current_speaker=speaker_queue.pop_front()
 	$leftsprite.texture=leftsprite_queue.pop_front()
 	$rightsprite.texture=rightsprite_queue.pop_front()
 	$bgtexture.texture=bg_queue.pop_front()
@@ -80,3 +91,24 @@ func queue_text(speaker,next_text,texture1,texture2,bg):
 	leftsprite_queue.push_back(texture1)
 	rightsprite_queue.push_back(texture2)
 	bg_queue.push_back(bg)
+
+
+func _on_hideui_pressed() -> void:
+	change_state(state.hidden)
+
+func unhide():
+	$PanelContainer.show()
+	$hideui.show()
+	$settings.show()
+	match current_speaker:
+		1:
+			$leftsprite_speech.show()
+		2:
+			$rightsprite_speech.show()
+	text.visible_ratio=1
+	tween.stop()
+	change_state(state.finished)
+
+func _on_settings_pressed() -> void:
+	get_parent().get_node("settings").show()
+	change_state(state.hidden)

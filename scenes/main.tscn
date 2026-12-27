@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://d0tnwu6sa4v6j" path="res://art/fg_clouds.PNG" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dyyiccvi5vx2b" path="res://scenes/textengine.tscn" id="8_tipki"]
 [ext_resource type="Texture2D" uid="uid://cwri65884j7ot" path="res://art/wall.PNG" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://dihmp54ke4tqs" path="res://audio/bgm.mp3" id="10_choun"]
+[ext_resource type="Script" uid="uid://cyau3uilqq3y6" path="res://scenes/settings.gd" id="11_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://cg1brrh0yocb5" path="res://audio/typing sound.mp3" id="12_trceg"]
 
 [sub_resource type="Curve2D" id="Curve2D_o6xl0"]
 _data = {
@@ -21,6 +24,54 @@ size = Vector2(155.5, 763.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
 size = Vector2(419, 711)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+bg_color = Color(0.2464, 0.2528533, 0.44, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 50.0
+expand_margin_right = 50.0
+
+[sub_resource type="Gradient" id="Gradient_choun"]
+colors = PackedColorArray(0.83304, 0.78319997, 0.89, 1, 0.83304, 0.78319997, 0.89, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ya4ey"]
+gradient = SubResource("Gradient_choun")
+width = 15
+height = 30
+
+[sub_resource type="Gradient" id="Gradient_ya4ey"]
+colors = PackedColorArray(0.83304, 0.78319997, 0.89, 1, 0.83304, 0.78319997, 0.89, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eb6dy"]
+gradient = SubResource("Gradient_ya4ey")
+width = 15
+height = 30
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ya4ey"]
+thickness = 15
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_eb6dy"]
+color = Color(0.6141, 0.6232967, 0.89, 1)
+thickness = 15
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_trceg"]
+color = Color(0.6141, 0.6232967, 0.89, 1)
+thickness = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trceg"]
+bg_color = Color(0.83304, 0.78319997, 0.89, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.6141, 0.6232967, 0.89, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
 
 [node name="Node" type="Node" unique_id=258793156]
 script = ExtResource("1_o5qli")
@@ -123,7 +174,84 @@ limit_top = -215
 limit_right = 2250
 limit_bottom = 865
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=1432285520]
+stream = ExtResource("10_choun")
+bus = &"bgm"
+
+[node name="settings" type="CanvasLayer" parent="." unique_id=1772492316]
+layer = 2
+visible = false
+script = ExtResource("11_eb6dy")
+
+[node name="Container" type="PanelContainer" parent="settings" unique_id=206929877]
+custom_minimum_size = Vector2(800, 300)
+offset_left = 180.0
+offset_top = 192.0
+offset_right = 980.0
+offset_bottom = 492.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settings/Container" unique_id=1545123577]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="settings/Container/VBoxContainer" unique_id=447879922]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "music volume"
+horizontal_alignment = 1
+
+[node name="bgm" type="HSlider" parent="settings/Container/VBoxContainer" unique_id=937428283]
+layout_mode = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_ya4ey")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_eb6dy")
+theme_override_styles/slider = SubResource("StyleBoxLine_ya4ey")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_eb6dy")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_trceg")
+max_value = 1.0
+step = 0.001
+value = 0.5
+
+[node name="Label3" type="Label" parent="settings/Container/VBoxContainer" unique_id=2129950276]
+layout_mode = 2
+text = "
+"
+
+[node name="Label2" type="Label" parent="settings/Container/VBoxContainer" unique_id=1672191114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "sound effects volume"
+horizontal_alignment = 1
+
+[node name="sfx" type="HSlider" parent="settings/Container/VBoxContainer" unique_id=394191853]
+layout_mode = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_ya4ey")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_eb6dy")
+theme_override_styles/slider = SubResource("StyleBoxLine_ya4ey")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_eb6dy")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_trceg")
+max_value = 1.0
+step = 0.001
+value = 0.5
+
+[node name="settingsclose" type="Button" parent="settings" unique_id=1510990219]
+offset_left = 947.0
+offset_top = 214.0
+offset_right = 1007.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0.2464, 0.2528533, 0.44, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_trceg")
+text = "  X  "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="settings" unique_id=1786032033]
+stream = ExtResource("12_trceg")
+bus = &"sfx"
+
 [connection signal="area_entered" from="leftlimit" to="." method="_on_leftlimit_area_entered"]
 [connection signal="area_exited" from="leftlimit" to="." method="_on_leftlimit_area_exited"]
 [connection signal="area_entered" from="rightlimit" to="." method="_on_rightlimit_area_entered"]
 [connection signal="area_exited" from="rightlimit" to="." method="_on_rightlimit_area_exited"]
+[connection signal="value_changed" from="settings/Container/VBoxContainer/bgm" to="settings" method="_on_bgm_value_changed"]
+[connection signal="value_changed" from="settings/Container/VBoxContainer/sfx" to="settings" method="_on_sfx_value_changed"]
+[connection signal="pressed" from="settings/settingsclose" to="." method="_on_settingsclose_pressed"]

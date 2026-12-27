@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="eventdata" format=3 uid="uid://cqddghoqrgnpm"]
+
+[ext_resource type="Script" uid="uid://dyu2a6pvsfyc3" path="res://scripts/cutscenehelper2.gd" id="1_qjfdk"]
+[ext_resource type="Script" uid="uid://b3frs4b6dyaef" path="res://scripts/cutscenehelper.gd" id="2_epauj"]
+[ext_resource type="Texture2D" uid="uid://bdywyphvobjiu" path="res://art/cutscene sprites/cutscene_full3.PNG" id="3_nb3pk"]
+
+[sub_resource type="Resource" id="Resource_8if3g"]
+script = ExtResource("2_epauj")
+bg = ExtResource("3_nb3pk")
+speaker = 0
+text = "No! My goggles! My human contact!"
+metadata/_custom_type_script = "uid://b3frs4b6dyaef"
+
+[resource]
+script = ExtResource("1_qjfdk")
+steps = Array[ExtResource("2_epauj")]([SubResource("Resource_8if3g")])
