@@ -21,10 +21,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	match current_state:
 		state.ready:
+			if $AudioStreamPlayer.playing:
+				$AudioStreamPlayer.stop()
 			if not queue.is_empty():
 				show_text()
 			else:
 				done.emit()
+				if get_parent().current_convo==-1:
+					get_parent().get_node("AudioStreamPlayer2D").stop()
+					get_parent().get_node("AudioStreamPlayer2D").stream=load("res://audio/uncut bgm.mp3")
+					get_parent().get_node("AudioStreamPlayer2D").stream.loop=false
+					get_parent().get_node("AudioStreamPlayer2D").play()
+					get_parent().current_convo=-2
+					get_parent().get_node("credits").show_credits()
 				change_state(state.waiting)
 		state.finished:
 			if $AudioStreamPlayer.playing:
@@ -56,6 +65,8 @@ func _unhandled_input(event):
 func hide_text():
 	text.text=""
 	$bgtexture.texture=null
+	$leftsprite.texture=null
+	$rightsprite.texture=null
 	
 func show_text():
 	change_state(state.reading)
@@ -94,6 +105,7 @@ func queue_text(speaker,next_text,texture1,texture2,bg):
 
 
 func _on_hideui_pressed() -> void:
+	get_parent().get_node("settings/AudioStreamPlayer").play()
 	change_state(state.hidden)
 
 func unhide():
@@ -110,5 +122,6 @@ func unhide():
 	change_state(state.finished)
 
 func _on_settings_pressed() -> void:
+	get_parent().get_node("settings/AudioStreamPlayer").play()
 	get_parent().get_node("settings").show()
 	change_state(state.hidden)

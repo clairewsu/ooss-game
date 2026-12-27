@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://b3uu21f1k3c5" path="res://art/overworld sprites/bob/bob_tail1.PNG" id="8_5q7ld"]
 [ext_resource type="Texture2D" uid="uid://dp7b1y1h5rnf6" path="res://art/overworld sprites/bob/bob_tail2.PNG" id="9_tlgew"]
 [ext_resource type="Texture2D" uid="uid://ctqmplijy1w7" path="res://art/overworld sprites/bob/bob_tail3.PNG" id="10_i1vwh"]
-[ext_resource type="PackedScene" uid="uid://dek6honptf8lq" path="res://scenes/bob_dialogue.tscn" id="11_026v1"]
 [ext_resource type="AudioStream" uid="uid://cjul17lclqy3g" path="res://audio/central heating sound lol.mp3" id="12_51f71"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u7kh7"]
@@ -392,10 +391,6 @@ shape = SubResource("RectangleShape2D_0lha7")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1792991543]
 limit_left = -100
 limit_right = 2250
-
-[node name="dialogue" parent="." unique_id=714233095 instance=ExtResource("11_026v1")]
-visible = false
-position = Vector2(-55.49624, -187.56378)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=988122925]
 stream = ExtResource("12_51f71")

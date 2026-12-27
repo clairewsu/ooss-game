@@ -1109,7 +1109,6 @@ position = Vector2(-9, 95)
 shape = SubResource("CapsuleShape2D_xbfcx")
 
 [node name="interactionarea" type="Area2D" parent="." unique_id=2059385201]
-visible = false
 collision_layer = 3
 collision_mask = 3
 
@@ -1120,3 +1119,6 @@ shape = SubResource("CircleShape2D_lbann")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1615783278]
 stream = ExtResource("15_10q3i")
 bus = &"sfx"
+
+[connection signal="mouse_entered" from="interactionarea" to="." method="_on_interactionarea_mouse_entered"]
+[connection signal="mouse_exited" from="interactionarea" to="." method="_on_interactionarea_mouse_exited"]

@@ -21,8 +21,15 @@ func special_action():
 	other.get_node("back part").texture=edenbackpack
 	other.get_node("head/goggles").show()
 	speaker.get_node("head/goggles").hide()
+	if speaker.global_position.x>500:
+		speaker.global_position.x=500
+	speaker.get_parent().get_node("cutscenetrigger/Sprite2D").hide()
+	speaker.get_parent().get_node("cutscenetrigger").position=Vector2(1000,1000)
 	if speaker.get_tree().get_node_count_in_group("dialogue")==0:
+		speaker.disabled="right"
 		if other.position.x>100:
 			other.velocity=-1
 		else:
 			other.velocity=0
+	else:
+		speaker.disabled="left"

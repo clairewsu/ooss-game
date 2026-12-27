@@ -7,6 +7,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func special_action():
+	speaker.scale.x=abs(speaker.scale.x)
 	speaker.get_parent().follow=false
 	if other.position.x>450:
 		other.velocity=-1

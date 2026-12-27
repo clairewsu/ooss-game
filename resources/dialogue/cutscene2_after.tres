@@ -6,4 +6,4 @@
 script = ExtResource("1_fbxbp")
 speaker_name = 0
 text = "Bob? Get that human back here."
-delay = 2
+delay = 1

@@ -23,6 +23,54 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bujcm"]
+bg_color = Color(0.2464, 0.2528533, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6141, 0.6232967, 0.89, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5tn5"]
+bg_color = Color(0.2464, 0.2528533, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6141, 0.6232967, 0.89, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nl23s"]
+bg_color = Color(0.2464, 0.2528533, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6141, 0.6232967, 0.89, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t30qx"]
+bg_color = Color(0.2464, 0.2528533, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6141, 0.6232967, 0.89, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=965177419]
 script = ExtResource("1_c5tn5")
 
@@ -84,7 +132,11 @@ offset_top = 21.0
 offset_right = 1118.0
 offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.21456663, 0.1845, 0.41, 1)
+theme_override_colors/font_pressed_color = Color(0.83304, 0.78319997, 0.89, 1)
+theme_override_colors/font_hover_color = Color(0.83304, 0.78319997, 0.89, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_074x3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bujcm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5tn5")
 text = "Hide UI"
 
 [node name="settings" type="Button" parent="." unique_id=543593428]
@@ -93,13 +145,18 @@ offset_top = 21.0
 offset_right = 1038.0
 offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.21456663, 0.1845, 0.41, 1)
+theme_override_colors/font_pressed_color = Color(0.83304, 0.78319997, 0.89, 1)
+theme_override_colors/font_hover_color = Color(0.83304, 0.78319997, 0.89, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_074x3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nl23s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t30qx")
 text = "settings"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1789026641]
 stream = ExtResource("2_bujcm")
 pitch_scale = 6.0
 bus = &"sfx"
+parameters/looping = true
 
 [connection signal="pressed" from="hideui" to="." method="_on_hideui_pressed"]
 [connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
